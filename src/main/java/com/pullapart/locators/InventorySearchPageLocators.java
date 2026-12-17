@@ -5,6 +5,8 @@ import com.microsoft.playwright.options.AriaRole;
 import com.pullapart.pages.BasePage;
 import com.microsoft.playwright.Page;
 
+import java.util.regex.Pattern;
+
 public class InventorySearchPageLocators extends BasePage {
 
     public InventorySearchPageLocators(Page page) {
@@ -12,19 +14,39 @@ public class InventorySearchPageLocators extends BasePage {
     }
 
     public Locator getSelectionCombo(String selection) {
-        return page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(selection));
+        return page.getByRole(AriaRole.SEARCHBOX, new Page.GetByRoleOptions().setName(selection));
     }
 
-    public Locator getSearchBox() {
-        return page.getByRole(AriaRole.SEARCHBOX);
+    /**
+     * get locator for Locations field
+     * @return
+     */
+    public Locator getLocationsField() {
+        return page.getByRole(AriaRole.LIST).filter(new Locator.FilterOptions().setHasText(Pattern.compile("^$"))).first();
     }
+
+    /**
+     * get locator for select make
+     * @return
+     */
+    public Locator getMakeField() {
+        return page.locator("//span[contains(@class, 'select2-selection__placeholder')][contains(., 'Select Make')]");
+    }
+
+    public Locator getSearchBox(String setName) {
+        return page.getByRole(AriaRole.SEARCHBOX, new Page.GetByRoleOptions().setName(setName));
+    }
+
+//    public Locator getSearchBox(String setName) {
+//        return page.getByRole(AriaRole.SEARCHBOX, new Page.GetByRoleOptions().setName("Search for Make"));
+//    }
 
     public Locator getSearchResult(String search) {
-        return page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(search));
+        return page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(search).setExact(true));
     }
 
     public Locator getSearchButton() {
-        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Search"));
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Search")).first();
     }
 
     public Locator zeroSearchResult() {

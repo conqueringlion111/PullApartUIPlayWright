@@ -3,7 +3,6 @@ package com.pullapart.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
-import com.microsoft.playwright.options.AriaRole;
 import com.pullapart.locators.InventorySearchPageLocators;
 import org.testng.Assert;
 
@@ -16,33 +15,42 @@ public class InventorySearchPage extends BasePage {
     }
 
     public void searchInventory(String location, String make, String model, String result) {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         //Find the Select Location combo box and click
         InventorySearchPageLocators isp = new InventorySearchPageLocators(page);
-        Locator comboSelect = isp.getSelectionCombo("Select Location");
-        comboSelect.isVisible();
-        comboSelect.click();
-        //Find the input field and fill location
-        Locator searchBox = isp.getSearchBox();
-        searchBox.fill(location);
+        Locator locationField = isp.getLocationsField();
+        locationField.click();
         //Click on the searched option
         Locator selection = isp.getSearchResult(location);
         selection.click();
-
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         //Select Make
-        Locator selectMake = isp.getSelectionCombo("Select Make");
-        selectMake.click();
-        Locator makeSearchBox = isp.getSearchBox();
+        Locator selectMakeField = isp.getMakeField();
+        selectMakeField.click();
+        Locator makeSearchBox = isp.getSearchBox("Search for Make");
         makeSearchBox.fill(make);
-        Locator makeSelection = isp.getSearchResult(make);
-        makeSelection.click();
+        makeSearchBox.press("Enter");
 
         //Select Model
         Locator selectModel = isp.getSelectionCombo("Select Model");
         selectModel.click();
-        Locator modelSearchBox = isp.getSearchBox();
+        Locator modelSearchBox = isp.getSearchBox("Search for Model");
         modelSearchBox.fill(model);
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         Locator modelSelection = isp.getSearchResult(result);
-        modelSelection.click();
+        modelSelection.press("Enter");
 
         //Click on search button
         Locator button = isp.getSearchButton();
