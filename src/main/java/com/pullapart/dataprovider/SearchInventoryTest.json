@@ -12,5 +12,10 @@
       "model": "RX-7",
       "result": "RX-7"
     }
+  ],
+  "testSearchNewOnYardSevenDays": [
+    {
+      "location": "Atlanta North"
+    }
   ]
 }
