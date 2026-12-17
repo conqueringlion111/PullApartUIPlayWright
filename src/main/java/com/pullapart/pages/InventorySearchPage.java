@@ -15,11 +15,7 @@ public class InventorySearchPage extends BasePage {
     }
 
     public void searchInventory(String location, String make, String model, String result) {
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+
         //Find the Select Location combo box and click
         InventorySearchPageLocators isp = new InventorySearchPageLocators(page);
         Locator locationField = isp.getLocationsField();
@@ -27,11 +23,7 @@ public class InventorySearchPage extends BasePage {
         //Click on the searched option
         Locator selection = isp.getSearchResult(location);
         selection.click();
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+
         //Select Make
         Locator selectMakeField = isp.getMakeField();
         selectMakeField.click();
@@ -44,11 +36,7 @@ public class InventorySearchPage extends BasePage {
         selectModel.click();
         Locator modelSearchBox = isp.getSearchBox("Search for Model");
         modelSearchBox.fill(model);
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+
         Locator modelSelection = isp.getSearchResult(result);
         modelSelection.press("Enter");
 
