@@ -11,7 +11,7 @@ public class ConfigReader {
         if (properties == null) {
             properties = new Properties();
 
-            // get environment from system property, default to "qa"
+            // get environment from system property, default to prod
             String env = System.getProperty("env", "prod").toLowerCase();
             // 2. Build file path
             String filePath = "src/test/resources/config/" + env + ".properties";
